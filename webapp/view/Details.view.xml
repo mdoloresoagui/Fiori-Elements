@@ -1,0 +1,29 @@
+<mvc:View controllerName="com.logaligroup.books.controller.Details"
+          xmlns="sap.m"
+          xmlns:mvc="sap.ui.core.mvc"
+          xmlns:uxap="sap.uxap">
+    <uxap:ObjectPageLayout id="ObjectPageLayout" >
+        <uxap:headerTitle>
+            <uxap:ObjectPageDynamicHeaderTitle >
+                <uxap:expandedHeading>
+                    <FlexBox fitContainer="true" alignItems="Center">
+                        <Title text="{Library>title}"/>
+                    </FlexBox>
+                </uxap:expandedHeading>
+                <uxap:snappedHeading>
+                    <FlexBox fitContainer="true" alignItems="Center">
+                        <Title text="{Library>title}" />
+                    </FlexBox>
+                </uxap:snappedHeading>
+                <uxap:expandedContent>
+                    <Text text="{Library>bookCode}"/>
+                </uxap:expandedContent>
+                <uxap:snappedContent>
+                     <Text text="{Library>bookCode}"/>
+                </uxap:snappedContent>
+            </uxap:ObjectPageDynamicHeaderTitle>
+        </uxap:headerTitle>
+        <uxap:sections>
+        </uxap:sections>
+    </uxap:ObjectPageLayout>
+</mvc:View>
