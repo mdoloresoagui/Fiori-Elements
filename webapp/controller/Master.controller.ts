@@ -88,14 +88,13 @@ export default class Master extends BaseController {
         binding.filter(filter);
     }
     public onNavDetails(event: Event) : void {
-        const item = (event.getSource() as Table).getSelectedItem( ) as ColumnListItem;
-        const bindingContext = item.getBindingContext() as Context;
+        const item = event.getSource() as ColumnListItem;
+        const bindingContext = item.getBindingContext("Library") as Context;
         const id = bindingContext.getProperty("ID") as string;
         const viewModel = this.getModel("view") as JSONModel;
-
         viewModel.setProperty("/layout", "TwoColumnsMidExpanded");
 
         const router = this.getRouter();
-        router.navTo("RouteDetails", { id: id });
+        router.navTo("RouteDetails", { id: id, action: 'edit' });
     }
 }

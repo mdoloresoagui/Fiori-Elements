@@ -101,7 +101,7 @@
         },
         {
           "name": "RouteDetails",
-          "pattern": "Book({id}):?query:",
+          "pattern": "Book({id})/action={action}:?query:",
           "target": [
              "TargetMaster",
              "TargetDetails"

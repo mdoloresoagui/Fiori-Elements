@@ -1,29 +1,66 @@
-<mvc:View controllerName="com.logaligroup.books.controller.Details"
-          xmlns="sap.m"
-          xmlns:mvc="sap.ui.core.mvc"
-          xmlns:uxap="sap.uxap">
-    <uxap:ObjectPageLayout id="ObjectPageLayout" >
+<mvc:View
+    controllerName="com.logaligroup.books.controller.Details"
+    xmlns="sap.m"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:uxap="sap.uxap"
+>
+    <uxap:ObjectPageLayout id="ObjectPageLayout">
         <uxap:headerTitle>
-            <uxap:ObjectPageDynamicHeaderTitle >
+            <uxap:ObjectPageDynamicHeaderTitle>
                 <uxap:expandedHeading>
-                    <FlexBox fitContainer="true" alignItems="Center">
-                        <Title text="{Library>title}"/>
+                    <FlexBox
+                        fitContainer="true"
+                        alignItems="Center"
+                    >
+                        <Title text="{Library>title}" />
                     </FlexBox>
                 </uxap:expandedHeading>
                 <uxap:snappedHeading>
-                    <FlexBox fitContainer="true" alignItems="Center">
+                    <FlexBox
+                        fitContainer="true"
+                        alignItems="Center"
+                    >
                         <Title text="{Library>title}" />
                     </FlexBox>
                 </uxap:snappedHeading>
                 <uxap:expandedContent>
-                    <Text text="{Library>bookCode}"/>
+                    <Text text="{Library>bookCode}" />
                 </uxap:expandedContent>
                 <uxap:snappedContent>
-                     <Text text="{Library>bookCode}"/>
+                    <Text text="{Library>bookCode}" />
                 </uxap:snappedContent>
+                <uxap:actions>
+                    <Button id="edit" text="{i18n>edit}" tooltip="{i18n>edit}" type="Emphasized" press="handleEdit"/>
+                    <Button id="delete" text="{i18n>delete}" tooltip="{i18n>delete}" type="Reject" press="handleDelete"/>
+                    <Button id="save" text="{i18n>save}" tooltip="{i18n>save}" type="Accept" press="handleSave"/>
+                    <Button id="cancel" text="{i18n>cancel}" tooltip="{i18n>cancel}" type="Attention" press="handleCancel"/>
+                    <Button
+                        icon="sap-icon://exit-full-screen"
+                        press="toggleFullScreen"
+                        visible="{= ${view>/actionButtonsInfo/midColumn/fullScreen}}"
+                    />
+                    <Button
+                        icon="sap-icon://full-screen"
+                        press="toggleFullScreen"
+                        visible="{= !${view>/actionButtonsInfo/midColumn/fullScreen}}"
+                    />
+                    <Button
+                        icon="sap-icon://decline"
+                        press="onCloseDetailPress"
+                    />
+                </uxap:actions>
             </uxap:ObjectPageDynamicHeaderTitle>
         </uxap:headerTitle>
         <uxap:sections>
+            <uxap:ObjectPageSection >
+                <uxap:subSections>
+                    <uxap:ObjectPageSubSection >
+                        <uxap:blocks>
+                            <FlexBox id="formInformation" direction="Column"/>
+                        </uxap:blocks>
+                    </uxap:ObjectPageSubSection>
+                </uxap:subSections>
+            </uxap:ObjectPageSection>
         </uxap:sections>
     </uxap:ObjectPageLayout>
 </mvc:View>

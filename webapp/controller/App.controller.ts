@@ -12,7 +12,14 @@ export default class App extends BaseController {
     }
     public viewModel() : void {
         let titleCount = {
-            title: ""
+            title: "",
+            layout: "OneColumn",
+            previusLayout:"",
+            actionButtonsInfo: {
+                midColumn:{
+                    fullScreen: false
+                }
+            }
         };
         let model = new JSONModel(titleCount);
         this.setModel(model,"view");
