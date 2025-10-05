@@ -1,0 +1,100 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:layout="sap.ui.layout"
+                         xmlns:form ="sap.ui.layout.form">
+    <VBox class="sapUiSmallMargin">
+        <form:SimpleForm id="simpleFormChange" editable="true" layout="ResponsiveGridLayout">
+            <form:content>
+                <Label text="{i18n>bookCode}" required="true"/>
+                <Input value ="{ path: 'form>/bookCode',
+                                 type: 'sap.ui.model.type.String',
+                                 constraints: {
+                                    minLenght: 5,
+                                    maxLenght: 10 }
+                }"/>
+
+                <Label text="{i18n>title}" required="true"/>
+                <Input value ="{ path: 'form>/title',
+                                 type: 'sap.ui.model.type.String',
+                                 constraints: {
+                                    minLenght: 4,
+                                    maxLenght: 150 }
+                }"/>
+                
+                <Label text="{i18n>description}"/>
+                <TextArea value ="{path: 'form>/description',
+                                   type: 'sap.ui.model.type.String',
+                                   constraints: {
+                                    minLenght: 4,
+                                    maxLenght: 250 }
+                }"/>
+                
+                <Label text="{i18n>author}" required="true"/>
+                <Input value ="{path: 'form>/author',
+                                type: 'sap.ui.model.type.String',
+                                constraints: {
+                                    minLenght: 4,
+                                    maxLenght: 250 }
+                }"/>
+                
+                <Label text="{i18n>category}" required="true"/>
+                <ComboBox items ="{Library>/VH_Categories}"
+                          selectedKey="{path:'form>/category_ID',
+                                        type: 'sap.ui.model.type.String',
+                                        constraints: {
+                                           minLenght: 1}
+                }">
+                    <core:Item key="{Library>ID}" text="{Library>category}"/>
+                </ComboBox>
+                
+                <Label text="{i18n>language}" required="true"/>
+                <ComboBox items="{Library>/Languages}" selectedKey="{ path: 'form>/language_code',
+                                                                      type: 'sap.ui.model.type.String',
+                                                                      constraints: { minLenght : 1 }
+                                                                    }"
+                          showSecondaryValues="true">
+                    <core:ListItem key="{Library>code}" text="{Library>name}" additionalText="{Library>code}"/>      
+                </ComboBox>
+
+                <Label text="{i18n>publicationYear}" required="true"/>
+                <ComboBox items ="{Library>/VH_Years}" selectedKey="{ path: 'form>/publicationYear',
+                                                                      type: 'sap.ui.model.type.String',
+                                                                      constraints: { minLenght: 1 }
+                        
+                }">
+                    <core:Item key="{Library>year}" text="{Library>year}" />
+                </ComboBox>
+
+                <Label text="{i18n>stock}" required="true"/>
+                <ComboBox items ="{Library>/VH_Status}" selectedKey="{ path: 'form>/stock_code',
+                                                                      type: 'sap.ui.model.type.String',
+                                                                      constraints: { minLenght: 1 } }"
+                >
+                    <core:Item key="{Library>code}" text="{Library>name}"/>
+                </ComboBox>
+
+                <Label text="{i18n>rating}" required="true"/>
+                <RatingIndicator value="{ path:'form>/rating',
+                                          type: 'sap.ui.model.type.Integer',
+                                          constraints:{ minimum: 1 }}" />
+                
+                <Label text="{i18n>price}" required="true"/>
+                <Input value="{path:'form>/price',
+                               type: 'sap.ui.model.type.Float',
+                               constraints: {minimum : 1}}" >
+                    <layoutData>
+                        <layout:GridData span="XL6 L6 M6 S12"/>
+                    </layoutData>
+                </Input>
+                <ComboBox items="{Library>/Currencies}"
+                          showSecondaryValues="true"
+                          selectedKey="{path : 'form>/currency_code',
+                                        type : 'sap.ui.model.type.String',
+                                        constraints: { minLenght: 1}}"
+                >   
+                    <items>
+                        <core:ListItem key="{Library>code}" text="{Library>name}" additionalText="{Library>code}"/>
+                    </items>
+                </ComboBox>
+            </form:content>
+        </form:SimpleForm>
+    </VBox>
+</core:FragmentDefinition>

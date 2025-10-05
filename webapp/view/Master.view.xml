@@ -1,0 +1,145 @@
+<mvc:View controllerName="com.logaligroup.books.controller.Master"
+          xmlns="sap.m"
+          xmlns:f="sap.f"
+          xmlns:core="sap.ui.core"
+          xmlns:filter="sap.ui.comp.filterbar"
+          xmlns:mvc="sap.ui.core.mvc">
+    <f:DynamicPage>
+        <f:title>
+            <f:DynamicPageTitle>
+                <f:heading>
+                    <Title text="{i18n>appTitle}" wrapping="true"/>
+                </f:heading>
+            </f:DynamicPageTitle>
+        </f:title>
+        <f:header>
+            <f:DynamicPageHeader >
+                <filter:FilterBar search="onFilterSearch" showClearOnFB="true" clear="onPressClear">
+                    <filter:filterGroupItems>
+                        <filter:FilterGroupItem groupName="bookFilter" name="bookCode"
+                                                label="{i18n>bookCode}" visibleInFilterBar="true">
+                            <filter:control>
+                                <Input/>
+                            </filter:control>
+                        </filter:FilterGroupItem>
+                        <filter:FilterGroupItem groupName="bookFilter" name="category"
+                                                label="{i18n>category}" visibleInFilterBar="true">
+                           <filter:control>
+                                <ComboBox items="{Library>/VH_Categories}" >
+                                    <core:Item key="{Library>ID}" text="{Library>category}"/>
+                                </ComboBox>
+                            </filter:control>
+                        </filter:FilterGroupItem>
+                        <filter:FilterGroupItem groupName="bookFilter" name="language"
+                                                label="{i18n>language}" visibleInFilterBar="true">
+                            <filter:control>
+                                <ComboBox items="{Library>/Languages}" >
+                                    <core:Item key="{Library>code}" text="{Library>name}"/>
+                                </ComboBox>
+                            </filter:control>
+                        </filter:FilterGroupItem>
+                        <filter:FilterGroupItem groupName="bookFilter" name="publicationYear"
+                                                label="{i18n>publicationYear}" visibleInFilterBar="true">
+                            <filter:control>
+                                <ComboBox items="{Library>/VH_Years}" >
+                                    <core:Item key="{Library>ID}" text="{Library>year}"/>
+                                </ComboBox>
+                            </filter:control>
+                        </filter:FilterGroupItem>
+                        <filter:FilterGroupItem groupName="bookFilter" name="stock"
+                                                label="{i18n>stock}" visibleInFilterBar="true">
+                            <filter:control>
+                                <Select items="{Library>/VH_Status}" forceSelection="false">
+                                    <core:Item key="{Library>code}" text="{Library>name}"/>
+                                </Select>
+                            </filter:control>
+                        </filter:FilterGroupItem>
+                        <filter:FilterGroupItem groupName="bookFilter" name="rating"
+                                                label="{i18n>rating}" visibleInFilterBar="true">
+                            <filter:control>
+                                <RatingIndicator/>
+                            </filter:control>
+                        </filter:FilterGroupItem>
+                        <filter:FilterGroupItem groupName="bookFilter" name="price"
+                                                label="{i18n>price}" visibleInFilterBar="true">
+                            <filter:control>
+                                <RangeSlider showAdvancedTooltip="true" enableTickmarks="true" />
+                            </filter:control>
+                        </filter:FilterGroupItem>
+                    </filter:filterGroupItems>
+                </filter:FilterBar>
+            </f:DynamicPageHeader>
+        </f:header>
+        <f:content>
+            <Table id="tableBooks" items="{Library>/BooksSet}">
+                <headerToolbar>
+                    <Toolbar >
+                        <Title core:require="{ Formatter: 'com/logaligroup/books/model/formatter'}"
+                               text = "{ path: 'view>/title',
+                                         formatter: 'Formatter.titleFormatter.bind($controller)'}"
+                               wrapping="true"/>
+                        <ToolbarSpacer />
+                        <Button text="{i18n>create}" tooltip="{i18n>create}" type="Emphasized" press="handleCreate" />
+                    </Toolbar>
+                </headerToolbar>
+                <columns>
+                    <Column>
+                        <Text text="{i18n>bookCode}" />
+                    </Column>
+                    <Column>
+                        <Text text="{i18n>title}" />
+                    </Column>
+                  <!--  <Column>
+                        <Text text="{i18n>description}" />
+                    </Column> -->
+                    <Column>
+                        <Text text="{i18n>author}" />
+                    </Column>
+                    <Column>
+                        <Text text="{i18n>category}" />
+                    </Column>
+                    <!--<Column>
+                        <Text text="{i18n>language}" />
+                    </Column>
+                    <Column>
+                        <Text text="{i18n>publicationYear}" />
+                    </Column>-->
+                    <Column>
+                        <Text text="{i18n>rating}" />
+                    </Column>
+                    <Column>
+                        <Text text="{i18n>price}" />
+                    </Column>
+                    <Column>
+                        <Text text="{i18n>stock}" />
+                    </Column>
+                </columns>
+                <items>
+                    <ColumnListItem type="Navigation" press="onNavDetails">
+                        <cells>
+                            <ObjectIdentifier title="{Library>bookCode}"/>
+                            <Text text="{Library>title}"/>
+                            <!--<Text text="{Library>description}"/>-->
+                            <Text text="{Library>author}"/>
+                            <Text text="{Library>category/category}"/>
+                            <!--<Text text="{Library>language/name}"/>
+                            <Text text="{Library>publicationYear}"/>-->
+                            <RatingIndicator value="{Library>rating}"/>
+                            <ObjectNumber number = "{ parts: [ 'Library>price',
+                                                               'Library>currency/code'] ,
+                                                      type : 'sap.ui.model.type.Currency',
+                                                      formatOptions: { showMeasure : false } }" 
+                                          unit="{Library>currency/name}"/>
+                            <ObjectStatus text="{Library>stock/name}" 
+                                          state=" = { ${Library>stock_code} === 'Available' ? 'Success' :
+                                                      ${Library>stock_code} === 'LowAvailability' ? 'Warning' :
+                                                      ${Library>stock_code} === 'NotAvailable' ? 'Error' : 'None' }" />
+                           <!-- <Text text="{Library>currency/name}"/>
+                            <Text text="{Library>stock/name}"/>-->
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </f:content>
+    </f:DynamicPage>
+</mvc:View>

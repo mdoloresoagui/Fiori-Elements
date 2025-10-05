@@ -1,0 +1,38 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:form="sap.ui.layout.form">
+    <VBox class="sapUiSmallMargin">
+        <form:SimpleForm id="simpleFormDisplay" editable="false" layout="ResponsiveGridLayout" >
+            <form:content>
+                <Label text="{i18n>bookCode}"/>
+                <Text text ="{Library>bookCode}"/>
+
+                <Label text="{i18n>title}"/>
+                <Text text ="{Library>title}"/>
+                
+                <Label text="{i18n>description}"/>
+                <Text text ="{Library>description}"/>
+                
+                <Label text="{i18n>author}"/>
+                <Text text ="{Library>author}"/>
+                
+                <Label text="{i18n>category}"/>
+                <Text text ="{Library>category/category}"/>
+                
+                <Label text="{i18n>language}"/>
+                <Text text="{Library>language/name}"/>
+
+                <Label text="{i18n>publicationYear}"/>
+                <Text text ="{Library>publicationYear}"/>
+
+                <Label text="{i18n>stock}"/>
+                <Text text ="{Library>stock/name}"/>
+                
+                <Label text="{i18n>rating}"/>
+                <RatingIndicator value="{Library>rating}" enabled="false"/>
+                <Label text="{i18n>price}"/>
+                <ObjectNumber number="{Library>price}" unit="{Library>currency_code}"/>
+                
+            </form:content>
+        
+        </form:SimpleForm>
+    </VBox>
+</core:FragmentDefinition>
