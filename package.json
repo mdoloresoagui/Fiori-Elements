@@ -1,0 +1,26 @@
+{
+  "name": "fpm",
+  "version": "1.0.0",
+  "description": "Modelos de programación Flexible",
+  "repository": "",
+  "dependencies": {
+    "@cap-js/cds-types": "^0.15.0",
+    "@sap/cds": "^9.3.1",
+    "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "@cap-js/sqlite": "^2.0.3",
+    "cds-plugin-ui5": "^0.13.0"
+  },
+  "scripts": {
+    "start": "cds-serve",
+    "watch-books": "cds watch --open bookscapcdsannotations/index.html?sap-ui-xx-viewCache=false --livereload false"
+  },
+  "private": true,
+  "workspaces": [
+    "app/*"
+  ],
+  "sapux": [
+    "app/books_cap_cds_annotations"
+  ]
+}
