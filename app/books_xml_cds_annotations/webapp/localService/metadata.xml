@@ -1,0 +1,798 @@
+<edmx:Edmx xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx" Version="4.0">
+    <edmx:Reference Uri="https://oasis-tcs.github.io/odata-vocabularies/vocabularies/Org.OData.Capabilities.V1.xml">
+        <edmx:Include Alias="Capabilities" Namespace="Org.OData.Capabilities.V1" />
+    </edmx:Reference>
+    <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/Common.xml">
+        <edmx:Include Alias="Common" Namespace="com.sap.vocabularies.Common.v1" />
+    </edmx:Reference>
+    <edmx:Reference Uri="https://oasis-tcs.github.io/odata-vocabularies/vocabularies/Org.OData.Core.V1.xml">
+        <edmx:Include Alias="Core" Namespace="Org.OData.Core.V1" />
+    </edmx:Reference>
+    <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/HTML5.xml">
+        <edmx:Include Alias="HTML5" Namespace="com.sap.vocabularies.HTML5.v1" />
+    </edmx:Reference>
+    <edmx:Reference Uri="https://oasis-tcs.github.io/odata-vocabularies/vocabularies/Org.OData.Measures.V1.xml">
+        <edmx:Include Alias="Measures" Namespace="Org.OData.Measures.V1" />
+    </edmx:Reference>
+    <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/UI.xml">
+        <edmx:Include Alias="UI" Namespace="com.sap.vocabularies.UI.v1" />
+    </edmx:Reference>
+    <edmx:Reference Uri="https://oasis-tcs.github.io/odata-vocabularies/vocabularies/Org.OData.Validation.V1.xml">
+        <edmx:Include Alias="Validation" Namespace="Org.OData.Validation.V1" />
+    </edmx:Reference>
+    <edmx:DataServices>
+        <Schema xmlns="http://docs.oasis-open.org/odata/ns/edm" Namespace="LogaliGroup">
+            <Annotation Term="Core.Links">
+                <Collection>
+                    <Record>
+                        <PropertyValue Property="rel" String="author" />
+                        <PropertyValue Property="href" String="https://cap.cloud.sap" />
+                    </Record>
+                </Collection>
+            </Annotation>
+            <EntityContainer Name="EntityContainer">
+                <EntitySet Name="BookSets" EntityType="LogaliGroup.BookSets">
+                    <NavigationPropertyBinding Path="category" Target="VH_Categories" />
+                    <NavigationPropertyBinding Path="language" Target="Languages" />
+                    <NavigationPropertyBinding Path="currency" Target="Currencies" />
+                    <NavigationPropertyBinding Path="stock" Target="VH_Status" />
+                    <NavigationPropertyBinding Path="SiblingEntity" Target="BookSets" />
+                </EntitySet>
+                <EntitySet Name="VH_Categories" EntityType="LogaliGroup.VH_Categories" />
+                <EntitySet Name="VH_Status" EntityType="LogaliGroup.VH_Status">
+                    <NavigationPropertyBinding Path="texts" Target="VH_Status_texts" />
+                    <NavigationPropertyBinding Path="localized" Target="VH_Status_texts" />
+                </EntitySet>
+                <EntitySet Name="VH_Year" EntityType="LogaliGroup.VH_Year" />
+                <EntitySet Name="Languages" EntityType="LogaliGroup.Languages">
+                    <NavigationPropertyBinding Path="texts" Target="Languages_texts" />
+                    <NavigationPropertyBinding Path="localized" Target="Languages_texts" />
+                </EntitySet>
+                <EntitySet Name="Currencies" EntityType="LogaliGroup.Currencies">
+                    <NavigationPropertyBinding Path="texts" Target="Currencies_texts" />
+                    <NavigationPropertyBinding Path="localized" Target="Currencies_texts" />
+                </EntitySet>
+                <EntitySet Name="VH_Status_texts" EntityType="LogaliGroup.VH_Status_texts" />
+                <EntitySet Name="Languages_texts" EntityType="LogaliGroup.Languages_texts" />
+                <EntitySet Name="Currencies_texts" EntityType="LogaliGroup.Currencies_texts" />
+            </EntityContainer>
+            <EntityType Name="BookSets">
+                <Key>
+                    <PropertyRef Name="ID" />
+                    <PropertyRef Name="IsActiveEntity" />
+                </Key>
+                <Property Name="ID" Type="Edm.Guid" Nullable="false" />
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7" />
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255" />
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7" />
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255" />
+                <Property Name="bookCode" Type="Edm.String" MaxLength="10" />
+                <Property Name="title" Type="Edm.String" MaxLength="250" />
+                <Property Name="description" Type="Edm.String" MaxLength="150" />
+                <Property Name="author" Type="Edm.String" MaxLength="250" />
+                <NavigationProperty Name="category" Type="LogaliGroup.VH_Categories">
+                    <ReferentialConstraint Property="category_ID" ReferencedProperty="ID" />
+                </NavigationProperty>
+                <Property Name="category_ID" Type="Edm.Guid" />
+                <NavigationProperty Name="language" Type="LogaliGroup.Languages">
+                    <ReferentialConstraint Property="language_code" ReferencedProperty="code" />
+                </NavigationProperty>
+                <Property Name="language_code" Type="Edm.String" MaxLength="14" />
+                <Property Name="publicationYear" Type="Edm.Int32" />
+                <Property Name="rating" Type="Edm.Decimal" Precision="3" Scale="2" />
+                <Property Name="price" Type="Edm.Decimal" Precision="6" Scale="2" />
+                <NavigationProperty Name="currency" Type="LogaliGroup.Currencies">
+                    <ReferentialConstraint Property="currency_code" ReferencedProperty="code" />
+                </NavigationProperty>
+                <Property Name="currency_code" Type="Edm.String" MaxLength="3" />
+                <NavigationProperty Name="stock" Type="LogaliGroup.VH_Status">
+                    <ReferentialConstraint Property="stock_code" ReferencedProperty="code" />
+                </NavigationProperty>
+                <Property Name="stock_code" Type="Edm.String" />
+                <Property Name="IsActiveEntity" Type="Edm.Boolean" Nullable="false" DefaultValue="true" />
+                <Property Name="HasActiveEntity" Type="Edm.Boolean" Nullable="false" DefaultValue="false" />
+                <Property Name="HasDraftEntity" Type="Edm.Boolean" Nullable="false" DefaultValue="false" />
+                <NavigationProperty Name="DraftAdministrativeData" Type="LogaliGroup.DraftAdministrativeData" ContainsTarget="true" />
+                <NavigationProperty Name="SiblingEntity" Type="LogaliGroup.BookSets" />
+                <Property Name="DraftMessages" Type="Collection(LogaliGroup.DRAFT_DraftAdministrativeData_DraftMessage)" Nullable="true" />
+            </EntityType>
+            <EntityType Name="VH_Categories">
+                <Key>
+                    <PropertyRef Name="ID" />
+                </Key>
+                <Property Name="ID" Type="Edm.Guid" Nullable="false" />
+                <Property Name="category" Type="Edm.String" MaxLength="150" />
+            </EntityType>
+            <EntityType Name="VH_Status">
+                <Key>
+                    <PropertyRef Name="code" />
+                </Key>
+                <Property Name="name" Type="Edm.String" MaxLength="255" />
+                <Property Name="descr" Type="Edm.String" MaxLength="1000" />
+                <Property Name="code" Type="Edm.String" Nullable="false" />
+                <Property Name="criticality" Type="Edm.Int16" />
+                <NavigationProperty Name="texts" Type="Collection(LogaliGroup.VH_Status_texts)">
+                    <OnDelete Action="Cascade" />
+                </NavigationProperty>
+                <NavigationProperty Name="localized" Type="LogaliGroup.VH_Status_texts">
+                    <ReferentialConstraint Property="code" ReferencedProperty="code" />
+                </NavigationProperty>
+            </EntityType>
+            <EntityType Name="VH_Year">
+                <Key>
+                    <PropertyRef Name="ID" />
+                </Key>
+                <Property Name="ID" Type="Edm.Guid" Nullable="false" />
+                <Property Name="year" Type="Edm.String" MaxLength="8" />
+            </EntityType>
+            <EntityType Name="Languages">
+                <Key>
+                    <PropertyRef Name="code" />
+                </Key>
+                <Property Name="name" Type="Edm.String" MaxLength="255" />
+                <Property Name="descr" Type="Edm.String" MaxLength="1000" />
+                <Property Name="code" Type="Edm.String" MaxLength="14" Nullable="false" />
+                <NavigationProperty Name="texts" Type="Collection(LogaliGroup.Languages_texts)">
+                    <OnDelete Action="Cascade" />
+                </NavigationProperty>
+                <NavigationProperty Name="localized" Type="LogaliGroup.Languages_texts">
+                    <ReferentialConstraint Property="code" ReferencedProperty="code" />
+                </NavigationProperty>
+            </EntityType>
+            <EntityType Name="Currencies">
+                <Key>
+                    <PropertyRef Name="code" />
+                </Key>
+                <Property Name="name" Type="Edm.String" MaxLength="255" />
+                <Property Name="descr" Type="Edm.String" MaxLength="1000" />
+                <Property Name="code" Type="Edm.String" MaxLength="3" Nullable="false" />
+                <Property Name="symbol" Type="Edm.String" MaxLength="5" />
+                <Property Name="minorUnit" Type="Edm.Int16" />
+                <NavigationProperty Name="texts" Type="Collection(LogaliGroup.Currencies_texts)">
+                    <OnDelete Action="Cascade" />
+                </NavigationProperty>
+                <NavigationProperty Name="localized" Type="LogaliGroup.Currencies_texts">
+                    <ReferentialConstraint Property="code" ReferencedProperty="code" />
+                </NavigationProperty>
+            </EntityType>
+            <EntityType Name="DraftAdministrativeData">
+                <Key>
+                    <PropertyRef Name="DraftUUID" />
+                </Key>
+                <Property Name="DraftUUID" Type="Edm.Guid" Nullable="false" />
+                <Property Name="CreationDateTime" Type="Edm.DateTimeOffset" Precision="7" />
+                <Property Name="CreatedByUser" Type="Edm.String" MaxLength="256" />
+                <Property Name="DraftIsCreatedByMe" Type="Edm.Boolean" />
+                <Property Name="LastChangeDateTime" Type="Edm.DateTimeOffset" Precision="7" />
+                <Property Name="LastChangedByUser" Type="Edm.String" MaxLength="256" />
+                <Property Name="InProcessByUser" Type="Edm.String" MaxLength="256" />
+                <Property Name="DraftIsProcessedByMe" Type="Edm.Boolean" />
+            </EntityType>
+            <EntityType Name="VH_Status_texts">
+                <Key>
+                    <PropertyRef Name="locale" />
+                    <PropertyRef Name="code" />
+                </Key>
+                <Property Name="locale" Type="Edm.String" MaxLength="14" Nullable="false" />
+                <Property Name="name" Type="Edm.String" MaxLength="255" />
+                <Property Name="descr" Type="Edm.String" MaxLength="1000" />
+                <Property Name="code" Type="Edm.String" Nullable="false" />
+            </EntityType>
+            <EntityType Name="Languages_texts">
+                <Key>
+                    <PropertyRef Name="locale" />
+                    <PropertyRef Name="code" />
+                </Key>
+                <Property Name="locale" Type="Edm.String" MaxLength="14" Nullable="false" />
+                <Property Name="name" Type="Edm.String" MaxLength="255" />
+                <Property Name="descr" Type="Edm.String" MaxLength="1000" />
+                <Property Name="code" Type="Edm.String" MaxLength="14" Nullable="false" />
+            </EntityType>
+            <EntityType Name="Currencies_texts">
+                <Key>
+                    <PropertyRef Name="locale" />
+                    <PropertyRef Name="code" />
+                </Key>
+                <Property Name="locale" Type="Edm.String" MaxLength="14" Nullable="false" />
+                <Property Name="name" Type="Edm.String" MaxLength="255" />
+                <Property Name="descr" Type="Edm.String" MaxLength="1000" />
+                <Property Name="code" Type="Edm.String" MaxLength="3" Nullable="false" />
+            </EntityType>
+            <ComplexType Name="DRAFT_DraftAdministrativeData_DraftMessage">
+                <Property Name="code" Type="Edm.String" />
+                <Property Name="message" Type="Edm.String" />
+                <Property Name="target" Type="Edm.String" />
+                <Property Name="additionalTargets" Type="Collection(Edm.String)" Nullable="true" />
+                <Property Name="transition" Type="Edm.Boolean" />
+                <Property Name="numericSeverity" Type="Edm.Byte" />
+                <Property Name="longtextUrl" Type="Edm.String" />
+            </ComplexType>
+            <Action Name="draftPrepare" IsBound="true" EntitySetPath="in">
+                <Parameter Name="in" Type="LogaliGroup.BookSets" />
+                <Parameter Name="SideEffectsQualifier" Type="Edm.String" />
+                <ReturnType Type="LogaliGroup.BookSets" />
+            </Action>
+            <Action Name="draftActivate" IsBound="true" EntitySetPath="in">
+                <Parameter Name="in" Type="LogaliGroup.BookSets" />
+                <ReturnType Type="LogaliGroup.BookSets" />
+            </Action>
+            <Action Name="draftEdit" IsBound="true" EntitySetPath="in">
+                <Parameter Name="in" Type="LogaliGroup.BookSets" />
+                <Parameter Name="PreserveChanges" Type="Edm.Boolean" />
+                <ReturnType Type="LogaliGroup.BookSets" />
+            </Action>
+            <Annotations Target="LogaliGroup.EntityContainer">
+                <Annotation Term="Common.AddressViaNavigationPath" Bool="true" />
+            </Annotations>
+            <Annotations Target="LogaliGroup.BookSets">
+                <Annotation Term="UI.SelectionFields">
+                    <Collection>
+                        <PropertyPath>bookCode</PropertyPath>
+                        <PropertyPath>author</PropertyPath>
+                        <PropertyPath>category_ID</PropertyPath>
+                        <PropertyPath>language_code</PropertyPath>
+                        <PropertyPath>stock_code</PropertyPath>
+                    </Collection>
+                </Annotation>
+                <Annotation Term="UI.HeaderInfo">
+                    <Record Type="UI.HeaderInfoType">
+                        <PropertyValue Property="TypeName" String="Book" />
+                        <PropertyValue Property="TypeNamePlural" String="Books" />
+                        <PropertyValue Property="Title">
+                            <Record Type="UI.DataField">
+                                <PropertyValue Property="Value" Path="title" />
+                            </Record>
+                        </PropertyValue>
+                        <PropertyValue Property="Description">
+                            <Record Type="UI.DataField">
+                                <PropertyValue Property="Value" Path="bookCode" />
+                            </Record>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="UI.LineItem">
+                    <Collection>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Value" Path="bookCode" />
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Value" Path="title" />
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Value" Path="description" />
+                            <Annotation Term="UI.Hidden" Bool="true" />
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Value" Path="author" />
+                            <Annotation Term="UI.Hidden" Bool="true" />
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Value" Path="category_ID" />
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Value" Path="language_code" />
+                        </Record>
+                        <Record Type="UI.DataFieldForAnnotation">
+                            <PropertyValue Property="Target" AnnotationPath="@UI.DataPoint" />
+                            <Annotation Term="HTML5.CssDefaults">
+                                <Record Type="HTML5.CssDefaultsType">
+                                    <PropertyValue Property="width" String="10rem" />
+                                </Record>
+                            </Annotation>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Value" Path="stock_code" />
+                            <PropertyValue Property="Criticality" Path="stock/criticality" />
+                            <Annotation Term="HTML5.CssDefaults">
+                                <Record Type="HTML5.CssDefaultsType">
+                                    <PropertyValue Property="width" String="10rem" />
+                                </Record>
+                            </Annotation>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Value" Path="price" />
+                        </Record>
+                    </Collection>
+                </Annotation>
+                <Annotation Term="UI.DataPoint">
+                    <Record Type="UI.DataPointType">
+                        <PropertyValue Property="Value" Path="rating" />
+                        <PropertyValue Property="Visualization" EnumMember="UI.VisualizationType/Rating" />
+                    </Record>
+                </Annotation>
+                <Annotation Term="UI.FieldGroup">
+                    <Record Type="UI.FieldGroupType">
+                        <PropertyValue Property="Data">
+                            <Collection>
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Value" Path="bookCode" />
+                                </Record>
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Value" Path="title" />
+                                </Record>
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Value" Path="description" />
+                                </Record>
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Value" Path="author" />
+                                </Record>
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Value" Path="publicationYear" />
+                                </Record>
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Value" Path="category_ID" />
+                                </Record>
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Value" Path="language_code" />
+                                </Record>
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Value" Path="rating" />
+                                </Record>
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Value" Path="stock_code" />
+                                </Record>
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Value" Path="price" />
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="UI.Facets">
+                    <Collection>
+                        <Record Type="UI.ReferenceFacet">
+                            <PropertyValue Property="Target" AnnotationPath="@UI.FieldGroup" />
+                            <PropertyValue Property="Label" String="Book Information" />
+                        </Record>
+                    </Collection>
+                </Annotation>
+                <Annotation Term="Common.SideEffects" Qualifier="alwaysFetchMessages">
+                    <Record Type="Common.SideEffectsType">
+                        <PropertyValue Property="SourceEntities">
+                            <Collection>
+                                <NavigationPropertyPath />
+                            </Collection>
+                        </PropertyValue>
+                        <PropertyValue Property="TargetProperties">
+                            <Collection>
+                                <String>DraftMessages</String>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Common.Messages">
+                    <Path>DraftMessages</Path>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="LogaliGroup.EntityContainer/BookSets">
+                <Annotation Term="Capabilities.FilterRestrictions">
+                    <Record Type="Capabilities.FilterRestrictionsType">
+                        <PropertyValue Property="FilterExpressionRestrictions">
+                            <Collection>
+                                <Record Type="Capabilities.FilterExpressionRestrictionType">
+                                    <PropertyValue Property="Property" PropertyPath="bookCode" />
+                                    <PropertyValue Property="AllowedExpressions" String="SearchExpression" />
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Common.DraftRoot">
+                    <Record Type="Common.DraftRootType">
+                        <PropertyValue Property="ActivationAction" String="LogaliGroup.draftActivate" />
+                        <PropertyValue Property="EditAction" String="LogaliGroup.draftEdit" />
+                        <PropertyValue Property="PreparationAction" String="LogaliGroup.draftPrepare" />
+                    </Record>
+                </Annotation>
+                <Annotation Term="Common.SideEffects" Qualifier="alwaysFetchMessages">
+                    <Record Type="Common.SideEffectsType">
+                        <PropertyValue Property="SourceEntities">
+                            <Collection>
+                                <NavigationPropertyPath />
+                            </Collection>
+                        </PropertyValue>
+                        <PropertyValue Property="TargetProperties">
+                            <Collection>
+                                <String>DraftMessages</String>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="LogaliGroup.BookSets/ID">
+                <Annotation Term="Core.ComputedDefaultValue" Bool="true" />
+            </Annotations>
+            <Annotations Target="LogaliGroup.BookSets/createdAt">
+                <Annotation Term="UI.HiddenFilter" Bool="true" />
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true" />
+                <Annotation Term="Core.Immutable" Bool="true" />
+                <Annotation Term="Core.Computed" Bool="true" />
+                <Annotation Term="Common.Label" String="Fecha de creación" />
+            </Annotations>
+            <Annotations Target="LogaliGroup.BookSets/createdBy">
+                <Annotation Term="UI.HiddenFilter" Bool="true" />
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true" />
+                <Annotation Term="Core.Immutable" Bool="true" />
+                <Annotation Term="Core.Computed" Bool="true" />
+                <Annotation Term="Core.Description" String="ID único de usuario" />
+                <Annotation Term="Common.Label" String="Autor" />
+            </Annotations>
+            <Annotations Target="LogaliGroup.BookSets/modifiedAt">
+                <Annotation Term="UI.HiddenFilter" Bool="true" />
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true" />
+                <Annotation Term="Core.Computed" Bool="true" />
+                <Annotation Term="Common.Label" String="Fecha de modificación" />
+            </Annotations>
+            <Annotations Target="LogaliGroup.BookSets/modifiedBy">
+                <Annotation Term="UI.HiddenFilter" Bool="true" />
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true" />
+                <Annotation Term="Core.Computed" Bool="true" />
+                <Annotation Term="Core.Description" String="ID único de usuario" />
+                <Annotation Term="Common.Label" String="Autor de modificación" />
+            </Annotations>
+            <Annotations Target="LogaliGroup.BookSets/bookCode">
+                <Annotation Term="Common.Label" String="Book Code" />
+            </Annotations>
+            <Annotations Target="LogaliGroup.BookSets/title">
+                <Annotation Term="Common.Label" String="Title" />
+            </Annotations>
+            <Annotations Target="LogaliGroup.BookSets/description">
+                <Annotation Term="Common.Label" String="Description" />
+            </Annotations>
+            <Annotations Target="LogaliGroup.BookSets/author">
+                <Annotation Term="Common.ValueList">
+                    <Record Type="Common.ValueListType">
+                        <PropertyValue Property="CollectionPath" String="BookSets" />
+                        <PropertyValue Property="Parameters">
+                            <Collection>
+                                <Record Type="Common.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="author" />
+                                    <PropertyValue Property="ValueListProperty" String="author" />
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Common.Label" String="Author" />
+            </Annotations>
+            <Annotations Target="LogaliGroup.BookSets/category">
+                <Annotation Term="Common.Label" String="Category" />
+            </Annotations>
+            <Annotations Target="LogaliGroup.BookSets/category_ID">
+                <Annotation Term="Common.Text" Path="category/category">
+                    <Annotation Term="UI.TextArrangement" EnumMember="UI.TextArrangementType/TextOnly" />
+                </Annotation>
+                <Annotation Term="Common.ValueList">
+                    <Record Type="Common.ValueListType">
+                        <PropertyValue Property="CollectionPath" String="VH_Categories" />
+                        <PropertyValue Property="Parameters">
+                            <Collection>
+                                <Record Type="Common.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="category_ID" />
+                                    <PropertyValue Property="ValueListProperty" String="ID" />
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Common.Label" String="Category" />
+            </Annotations>
+            <Annotations Target="LogaliGroup.BookSets/language">
+                <Annotation Term="Common.Label" String="Language" />
+            </Annotations>
+            <Annotations Target="LogaliGroup.BookSets/language_code">
+                <Annotation Term="Common.Label" String="Language" />
+                <Annotation Term="Common.ValueList">
+                    <Record Type="Common.ValueListType">
+                        <PropertyValue Property="Label" String="Language" />
+                        <PropertyValue Property="CollectionPath" String="Languages" />
+                        <PropertyValue Property="Parameters">
+                            <Collection>
+                                <Record Type="Common.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="language_code" />
+                                    <PropertyValue Property="ValueListProperty" String="code" />
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="name" />
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="LogaliGroup.BookSets/publicationYear">
+                <Annotation Term="Common.Label" String="Publication Year" />
+            </Annotations>
+            <Annotations Target="LogaliGroup.BookSets/rating">
+                <Annotation Term="Common.Label" String="Rating" />
+            </Annotations>
+            <Annotations Target="LogaliGroup.BookSets/price">
+                <Annotation Term="Measures.ISOCurrency" Path="currency_code" />
+                <Annotation Term="Common.Label" String="Price" />
+            </Annotations>
+            <Annotations Target="LogaliGroup.BookSets/currency_code">
+                <Annotation Term="Common.IsCurrency" Bool="true" />
+                <Annotation Term="Common.ValueList">
+                    <Record Type="Common.ValueListType">
+                        <PropertyValue Property="Label" String="Currencies" />
+                        <PropertyValue Property="CollectionPath" String="Currencies" />
+                        <PropertyValue Property="Parameters">
+                            <Collection>
+                                <Record Type="Common.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="currency_code" />
+                                    <PropertyValue Property="ValueListProperty" String="code" />
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="name" />
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="LogaliGroup.BookSets/stock">
+                <Annotation Term="Common.Label" String="Stock" />
+            </Annotations>
+            <Annotations Target="LogaliGroup.BookSets/stock_code">
+                <Annotation Term="Common.Text" Path="stock/name">
+                    <Annotation Term="UI.TextArrangement" EnumMember="UI.TextArrangementType/TextOnly" />
+                </Annotation>
+                <Annotation Term="Common.Label" String="Stock" />
+                <Annotation Term="Common.ValueList">
+                    <Record Type="Common.ValueListType">
+                        <PropertyValue Property="Label" String="Stock" />
+                        <PropertyValue Property="CollectionPath" String="VH_Status" />
+                        <PropertyValue Property="Parameters">
+                            <Collection>
+                                <Record Type="Common.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="stock_code" />
+                                    <PropertyValue Property="ValueListProperty" String="code" />
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="name" />
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="LogaliGroup.BookSets/IsActiveEntity">
+                <Annotation Term="UI.Hidden" Bool="true" />
+            </Annotations>
+            <Annotations Target="LogaliGroup.BookSets/HasActiveEntity">
+                <Annotation Term="UI.Hidden" Bool="true" />
+            </Annotations>
+            <Annotations Target="LogaliGroup.BookSets/HasDraftEntity">
+                <Annotation Term="UI.Hidden" Bool="true" />
+            </Annotations>
+            <Annotations Target="LogaliGroup.BookSets/DraftAdministrativeData">
+                <Annotation Term="UI.Hidden" Bool="true" />
+            </Annotations>
+            <Annotations Target="LogaliGroup.BookSets/DraftMessages">
+                <Annotation Term="Core.Computed" Bool="true" />
+            </Annotations>
+            <Annotations Target="LogaliGroup.EntityContainer/VH_Categories">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="false" />
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="false" />
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="false" />
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="LogaliGroup.VH_Categories/ID">
+                <Annotation Term="Common.Text" Path="category">
+                    <Annotation Term="UI.TextArrangement" EnumMember="UI.TextArrangementType/TextOnly" />
+                </Annotation>
+                <Annotation Term="Common.Label" String="Categories" />
+                <Annotation Term="Core.ComputedDefaultValue" Bool="true" />
+            </Annotations>
+            <Annotations Target="LogaliGroup.VH_Status">
+                <Annotation Term="UI.Identification">
+                    <Collection>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Value" Path="name" />
+                        </Record>
+                    </Collection>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="LogaliGroup.EntityContainer/VH_Status">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="false" />
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="false" />
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="false" />
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="LogaliGroup.VH_Status/name">
+                <Annotation Term="Common.Label" String="Nombre" />
+            </Annotations>
+            <Annotations Target="LogaliGroup.VH_Status/descr">
+                <Annotation Term="Common.Label" String="Descripción" />
+            </Annotations>
+            <Annotations Target="LogaliGroup.VH_Status/code">
+                <Annotation Term="Validation.AllowedValues">
+                    <Collection>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="Available" />
+                            <PropertyValue Property="Value" String="In Stock" />
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="LowAvailability" />
+                            <PropertyValue Property="Value" String="Low Availability" />
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="NotAvailable" />
+                            <PropertyValue Property="Value" String="In Not Stock" />
+                        </Record>
+                    </Collection>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="LogaliGroup.EntityContainer/VH_Year">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="false" />
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="false" />
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="false" />
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="LogaliGroup.VH_Year/ID">
+                <Annotation Term="Core.ComputedDefaultValue" Bool="true" />
+            </Annotations>
+            <Annotations Target="LogaliGroup.Languages">
+                <Annotation Term="UI.Identification">
+                    <Collection>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Value" Path="name" />
+                        </Record>
+                    </Collection>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="LogaliGroup.Languages/name">
+                <Annotation Term="Common.Label" String="Nombre" />
+            </Annotations>
+            <Annotations Target="LogaliGroup.Languages/descr">
+                <Annotation Term="Common.Label" String="Descripción" />
+            </Annotations>
+            <Annotations Target="LogaliGroup.Languages/code">
+                <Annotation Term="Common.Text" Path="name" />
+                <Annotation Term="Common.Label" String="Código de idioma" />
+            </Annotations>
+            <Annotations Target="LogaliGroup.Currencies">
+                <Annotation Term="UI.Identification">
+                    <Collection>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Value" Path="name" />
+                        </Record>
+                    </Collection>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="LogaliGroup.Currencies/name">
+                <Annotation Term="Common.Label" String="Nombre" />
+            </Annotations>
+            <Annotations Target="LogaliGroup.Currencies/descr">
+                <Annotation Term="Common.Label" String="Descripción" />
+            </Annotations>
+            <Annotations Target="LogaliGroup.Currencies/code">
+                <Annotation Term="Common.Text" Path="name" />
+                <Annotation Term="Common.Label" String="Código de moneda" />
+            </Annotations>
+            <Annotations Target="LogaliGroup.Currencies/symbol">
+                <Annotation Term="Common.Label" String="Símbolo de moneda" />
+            </Annotations>
+            <Annotations Target="LogaliGroup.Currencies/minorUnit">
+                <Annotation Term="Common.Label" String="Fracciones unidad secundaria de moneda" />
+            </Annotations>
+            <Annotations Target="LogaliGroup.DraftAdministrativeData">
+                <Annotation Term="Common.Label" String="Datos administrativos en borrador" />
+            </Annotations>
+            <Annotations Target="LogaliGroup.DraftAdministrativeData/DraftUUID">
+                <Annotation Term="UI.Hidden" Bool="true" />
+                <Annotation Term="Common.Label" String="Borrador (ID técnico)" />
+                <Annotation Term="Core.ComputedDefaultValue" Bool="true" />
+            </Annotations>
+            <Annotations Target="LogaliGroup.DraftAdministrativeData/CreationDateTime">
+                <Annotation Term="Common.Label" String="Borrador creado el" />
+            </Annotations>
+            <Annotations Target="LogaliGroup.DraftAdministrativeData/CreatedByUser">
+                <Annotation Term="Common.Label" String="Borrador creado por" />
+            </Annotations>
+            <Annotations Target="LogaliGroup.DraftAdministrativeData/DraftIsCreatedByMe">
+                <Annotation Term="UI.Hidden" Bool="true" />
+                <Annotation Term="Common.Label" String="Borrador creado por mí" />
+            </Annotations>
+            <Annotations Target="LogaliGroup.DraftAdministrativeData/LastChangeDateTime">
+                <Annotation Term="Common.Label" String="Fecha del último cambio en borrador" />
+            </Annotations>
+            <Annotations Target="LogaliGroup.DraftAdministrativeData/LastChangedByUser">
+                <Annotation Term="Common.Label" String="Autor del último cambio en borrador" />
+            </Annotations>
+            <Annotations Target="LogaliGroup.DraftAdministrativeData/InProcessByUser">
+                <Annotation Term="Common.Label" String="Borrador en proceso por" />
+            </Annotations>
+            <Annotations Target="LogaliGroup.DraftAdministrativeData/DraftIsProcessedByMe">
+                <Annotation Term="UI.Hidden" Bool="true" />
+                <Annotation Term="Common.Label" String="Borrador en proceso por mí" />
+            </Annotations>
+            <Annotations Target="LogaliGroup.VH_Status_texts/locale">
+                <Annotation Term="Common.Label" String="Código de idioma" />
+            </Annotations>
+            <Annotations Target="LogaliGroup.VH_Status_texts/name">
+                <Annotation Term="Common.Label" String="Nombre" />
+            </Annotations>
+            <Annotations Target="LogaliGroup.VH_Status_texts/descr">
+                <Annotation Term="Common.Label" String="Descripción" />
+            </Annotations>
+            <Annotations Target="LogaliGroup.VH_Status_texts/code">
+                <Annotation Term="Validation.AllowedValues">
+                    <Collection>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="Available" />
+                            <PropertyValue Property="Value" String="In Stock" />
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="LowAvailability" />
+                            <PropertyValue Property="Value" String="Low Availability" />
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="NotAvailable" />
+                            <PropertyValue Property="Value" String="In Not Stock" />
+                        </Record>
+                    </Collection>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="LogaliGroup.Languages_texts/locale">
+                <Annotation Term="Common.Label" String="Código de idioma" />
+            </Annotations>
+            <Annotations Target="LogaliGroup.Languages_texts/name">
+                <Annotation Term="Common.Label" String="Nombre" />
+            </Annotations>
+            <Annotations Target="LogaliGroup.Languages_texts/descr">
+                <Annotation Term="Common.Label" String="Descripción" />
+            </Annotations>
+            <Annotations Target="LogaliGroup.Languages_texts/code">
+                <Annotation Term="Common.Text" Path="name" />
+                <Annotation Term="Common.Label" String="Código de idioma" />
+            </Annotations>
+            <Annotations Target="LogaliGroup.Currencies_texts/locale">
+                <Annotation Term="Common.Label" String="Código de idioma" />
+            </Annotations>
+            <Annotations Target="LogaliGroup.Currencies_texts/name">
+                <Annotation Term="Common.Label" String="Nombre" />
+            </Annotations>
+            <Annotations Target="LogaliGroup.Currencies_texts/descr">
+                <Annotation Term="Common.Label" String="Descripción" />
+            </Annotations>
+            <Annotations Target="LogaliGroup.Currencies_texts/code">
+                <Annotation Term="Common.Text" Path="name" />
+                <Annotation Term="Common.Label" String="Código de moneda" />
+            </Annotations>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>

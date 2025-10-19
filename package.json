@@ -14,13 +14,15 @@
   },
   "scripts": {
     "start": "cds-serve",
-    "watch-books": "cds watch --open bookscapcdsannotations/index.html?sap-ui-xx-viewCache=false --livereload false"
+    "watch-books": "cds watch --open bookscapcdsannotations/index.html?sap-ui-xx-viewCache=false --livereload false",
+    "watch-books_xml_cds_annotations": "cds watch --open com.logaligroup.booksxmlcdsannotations/index.html?sap-ui-xx-viewCache=false --livereload false"
   },
   "private": true,
   "workspaces": [
     "app/*"
   ],
   "sapux": [
-    "app/books_cap_cds_annotations"
+    "app/books_cap_cds_annotations",
+    "app/books_xml_cds_annotations"
   ]
 }

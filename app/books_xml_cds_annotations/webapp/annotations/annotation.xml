@@ -1,0 +1,375 @@
+<edmx:Edmx xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx" Version="4.0">
+    <edmx:Reference Uri="https://oasis-tcs.github.io/odata-vocabularies/vocabularies/Org.OData.Core.V1.xml">
+        <edmx:Include Namespace="Org.OData.Core.V1" Alias="Core" />
+    </edmx:Reference>
+    <edmx:Reference Uri="https://oasis-tcs.github.io/odata-vocabularies/vocabularies/Org.OData.Capabilities.V1.xml">
+        <edmx:Include Namespace="Org.OData.Capabilities.V1" Alias="Capabilities" />
+    </edmx:Reference>
+    <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/HTML5.xml">
+        <edmx:Include Namespace="com.sap.vocabularies.HTML5.v1" Alias="HTML5" />
+    </edmx:Reference>
+    <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/UI.xml">
+        <edmx:Include Namespace="com.sap.vocabularies.UI.v1" Alias="UI" />
+    </edmx:Reference>
+    <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/Common.xml">
+        <edmx:Include Namespace="com.sap.vocabularies.Common.v1" Alias="Common" />
+    </edmx:Reference>
+    <edmx:Reference Uri="/odata/v4/logali-group/$metadata">
+        <edmx:Include Namespace="LogaliGroup" Alias="SAP" />
+    </edmx:Reference>
+    <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/HTML5.xml">
+        <edmx:Include Namespace="com.sap.vocabularies.HTML5.v1" Alias="HTML5" />
+    </edmx:Reference>
+    <edmx:Reference Uri="https://oasis-tcs.github.io/odata-vocabularies/vocabularies/Org.OData.Measures.V1.xml">
+        <edmx:Include Namespace="Org.OData.Measures.V1" Alias="Measures" />
+    </edmx:Reference>
+    <edmx:DataServices>
+        <Schema xmlns="http://docs.oasis-open.org/odata/ns/edm" Namespace="local">
+         <!--@Common.Label-->
+            <Annotations Target="LogaliGroup.BookSets/bookCode">
+                <Annotation Term="Common.Label" String="Book Code" />
+            </Annotations>
+            <Annotations Target="LogaliGroup.BookSets/title">
+                <Annotation Term="Common.Label" String="Title" />
+            </Annotations>
+            <Annotations Target="LogaliGroup.BookSets/description">
+                <Annotation Term="Common.Label" String="Description" />
+            </Annotations>
+            <Annotations Target="LogaliGroup.BookSets/author">
+                <Annotation Term="Common.Label" String="Author" />
+            </Annotations>
+            <Annotations Target="LogaliGroup.BookSets/category">
+                <Annotation Term="Common.Label" String="Category" />
+            </Annotations>
+            <Annotations Target="LogaliGroup.BookSets/category_ID">
+                <Annotation Term="Common.Label" String="Category ID" />
+            </Annotations>
+            <Annotations Target="LogaliGroup.BookSets/language">
+                <Annotation Term="Common.Label" String="Language" />
+            </Annotations>
+            <Annotations Target="LogaliGroup.BookSets/language_code">
+                <Annotation Term="Common.Label" String="Language Code" />
+            </Annotations>
+            <Annotations Target="LogaliGroup.BookSets/publicationYear">
+                <Annotation Term="Common.Label" String="Publication Year" />
+            </Annotations>
+            <Annotations Target="LogaliGroup.BookSets/rating">
+                <Annotation Term="Common.Label" String="Rating" />
+            </Annotations>
+            <Annotations Target="LogaliGroup.BookSets/price">
+                <Annotation Term="Common.Label" String="Price" />
+            </Annotations>
+            <Annotations Target="LogaliGroup.BookSets/stock">
+                <Annotation Term="Common.Label" String="Stock" />
+            </Annotations>
+            <Annotations Target="LogaliGroup.BookSets/stock_code">
+                <Annotation Term="Common.Label" String="Stock Code" />
+            </Annotations>
+            <!-- @Common.Text -->
+            <Annotations Target="SAP.BookSets/stock_code">
+                <Annotation Term="Common.Text" Path="stock/name">
+                    <Annotation Term="UI.TextArrangement" EnumMember="UI.TextArrangementType/TextOnly" />
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP.BookSets/category_ID">
+                <Annotation Term="Common.Text" Path="category/category">
+                    <Annotation Term="UI.TextArrangement" EnumMember="UI.TextArrangementType/TextOnly" />
+                </Annotation>
+            </Annotations>
+            <!-- BooksSet -->
+            <Annotations Target="SAP.BookSets">
+                <Annotation Term="UI.HeaderInfo">
+                    <Record Type="UI.HeaderInfoType">
+                        <PropertyValue Property="TypeName" String="Book" />
+                        <PropertyValue Property="TypeNamePlural" String="Books" />
+                        <PropertyValue Property="Title">
+                            <Record Type="UI.DataField">
+                                <PropertyValue Property="Value" Path="title" />
+                            </Record>
+                        </PropertyValue>
+                        <PropertyValue Property="Description">
+                            <Record Type="UI.DataField">
+                                <PropertyValue Property="Value" Path="bookCode" />
+                            </Record>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <!--SelectionFields-->
+                <Annotation Term="UI.SelectionFields">
+                    <Collection>
+                        <PropertyPath>bookCode</PropertyPath>
+                        <PropertyPath>title</PropertyPath>
+                        <PropertyPath>author</PropertyPath>
+                        <PropertyPath>category_ID</PropertyPath>
+                        <PropertyPath>language_code</PropertyPath>
+                        <PropertyPath>stock_code</PropertyPath>
+                    </Collection>
+                </Annotation>
+                <!--Line Item-->
+                <Annotation Term="UI.LineItem">
+                    <Collection>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Value" Path="bookCode" />
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Value" Path="title" />
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Value" Path="description" />
+                            <Annotation Term="UI.Hidden" Bool="true" />
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Value" Path="author" />
+                            <Annotation Term="UI.Hidden" Bool="true" />
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Value" Path="category_ID" />
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Value" Path="language_code" />
+                        </Record>
+                        <Record Type="UI.DataFieldForAnnotation">
+                            <PropertyValue Property="Target" AnnotationPath="@UI.DataPoint" />
+                            <Annotation Term="HTML5.CssDefaults">
+                                <Record Type="HTML5.CssDefaultsType">
+                                    <PropertyValue Property="width" String="10rem" />
+                                </Record>
+                            </Annotation>
+                            <PropertyValue Property="Label" String="Rating" />
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Value" Path="stock_code" />
+                            <PropertyValue Property="Criticality" Path="stock/criticality" />
+                            <Annotation Term="HTML5.CssDefaults">
+                                <Record Type="HTML5.CssDefaultsType">
+                                    <PropertyValue Property="width" String="10rem" />
+                                </Record>
+                            </Annotation>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Value" Path="price" />
+                            <Annotation Term="HTML5.CssDefaults">
+                                <Record Type="HTML5.CssDefaultsType">
+                                    <PropertyValue Property="width" String="10rem" />
+                                </Record>
+                            </Annotation>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Value" Path="bookCode" />
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Value" Path="bookCode" />
+                        </Record>
+                    </Collection>
+                </Annotation>
+                <Annotation Term="UI.DataPoint">
+                    <Record Type="UI.DataPointType">
+                        <PropertyValue Property="Value" Path="rating" />
+                        <PropertyValue Property="Visualization" EnumMember="UI.VisualizationType/Rating" />
+                    </Record>
+                </Annotation>
+                <!--Object Page-->
+                <Annotation Term="UI.FieldGroup">
+                    <Record Type="UI.FieldGroupType">
+                        <PropertyValue Property="Data">
+                            <Collection>
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Value" Path="bookCode" />
+                                </Record>
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Value" Path="title" />
+                                </Record>
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Value" Path="description" />
+                                    <Annotation Term="UI.Hidden" Bool="true" />
+                                </Record>
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Value" Path="author" />
+                                    <Annotation Term="UI.Hidden" Bool="true" />
+                                </Record>
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Value" Path="category_ID" />
+                                </Record>
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Value" Path="language_code" />
+                                </Record>
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Value" Path="publicationYear" />
+                                </Record>
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Value" Path="rating" />
+                                </Record>
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Value" Path="price" />
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="UI.Facets">
+                    <Collection>
+                        <Record Type="UI.ReferenceFacet">
+                            <PropertyValue Property="Target" AnnotationPath="@UI.FieldGroup" />
+                            <PropertyValue Property="Label" String="Book Information" />
+                        </Record>
+                    </Collection>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP.EntityContainer/BookSets">
+                <Annotation Term="Capabilities.FilterRestrictions">
+                    <Record Type="Capabilities.FilterRestrictionsType">
+                        <PropertyValue Property="FilterExpressionRestrictions">
+                            <Collection>
+                                <Record Type="Capabilities.FilterExpressionRestrictionType">
+                                    <PropertyValue Property="Property" PropertyPath="bookCode" />
+                                    <PropertyValue Property="AllowedExpressions" String="SearchExpression" />
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.FilterRestrictions" Qualifier="title">
+                    <Record Type="Capabilities.FilterRestrictionsType">
+                        <PropertyValue Property="FilterExpressionRestrictions">
+                            <Collection>
+                                <Record Type="Capabilities.FilterExpressionRestrictionType">
+                                    <PropertyValue Property="Property" PropertyPath="title" />
+                                    <PropertyValue Property="AllowedExpressions" String="SearchExpression" />
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP.BookSets/author">
+                <Annotation Term="Common.ValueList">
+                    <Record Type="Common.ValueListType">
+                        <PropertyValue Property="CollectionPath" String="BookSets" />
+                        <PropertyValue Property="Parameters">
+                            <Collection>
+                                <Record Type="Common.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="author" />
+                                    <PropertyValue Property="ValueListProperty" String="author" />
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP.BookSets/category_ID">
+                <Annotation Term="Common.Text" Path="category/category" Qualifier="categories">
+                    <Annotation Term="UI.TextArrangement" EnumMember="UI.TextArrangementType/TextOnly" />
+                </Annotation>
+                <Annotation Term="Common.ValueList">
+                    <Record Type="Common.ValueListType">
+                        <PropertyValue Property="CollectionPath" String="VH_Categories" />
+                        <PropertyValue Property="Parameters">
+                            <Collection>
+                                <Record Type="Common.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="category_ID" />
+                                    <PropertyValue Property="ValueListProperty" String="ID" />
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP.Languages/code">
+                <Annotation Term="Common.Label" String="Languages" />
+                <Annotation Term="Core.ComputedDefaultValue" Bool="true" />
+            </Annotations>
+            <Annotations Target="SAP.BookSets/language_code">
+                <Annotation Term="Common.ValueList">
+                    <Record Type="Common.ValueListType">
+                        <PropertyValue Property="CollectionPath" String="Languages" />
+                        <PropertyValue Property="Parameters">
+                            <Collection>
+                                <Record Type="Common.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="language_code" />
+                                    <PropertyValue Property="ValueListProperty" String="code" />
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="LogaliGroup.BookSets/stock_code">
+                <Annotation Term="Common.Text" Path="stock/name" Qualifier="stock">
+                    <Annotation Term="UI.TextArrangement" EnumMember="UI.TextArrangementType/TextOnly" />
+                </Annotation>
+                <Annotation Term="Common.Label" String="Stock" Qualifier="LabelStock" />
+                <Annotation Term="Common.ValueList">
+                    <Record Type="Common.ValueListType">
+                        <PropertyValue Property="Label" String="Stock" />
+                        <PropertyValue Property="CollectionPath" String="VH_Status" />
+                        <PropertyValue Property="Parameters">
+                            <Collection>
+                                <Record Type="Common.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="stock_code" />
+                                    <PropertyValue Property="ValueListProperty" String="code" />
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="name" />
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <!--CRUD-->
+            <Annotations Target="SAP.EntityContainer/BookSets">
+                <Annotation Term="Common.DraftRoot">
+                    <Record Type="Common.DraftRootType">
+                        <PropertyValue Property="ActivationAction" String="SAP.draftActivate" />
+                        <PropertyValue Property="EditAction" String="SAP.draftEdit" />
+                        <PropertyValue Property="PreparationAction" String="SAP.draftPrepare" />
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <!-- DRAF -->
+            <Annotations Target="SAP.BookSets/IsActiveEntity">
+                <Annotation Term="UI.Hidden" Bool="true" />
+            </Annotations>
+            <Annotations Target="SAP.BookSets/HasActiveEntity">
+                <Annotation Term="UI.Hidden" Bool="true" />
+            </Annotations>
+            <Annotations Target="SAP.BookSets/HasDraftEntity">
+                <Annotation Term="UI.Hidden" Bool="true" />
+            </Annotations>
+            <Annotations Target="SAP.BookSets/DraftAdministrativeData">
+                <Annotation Term="UI.Hidden" Bool="true" />
+            </Annotations>
+            <Annotations Target="SAP.DraftAdministrativeData">
+                <Annotation Term="Common.Label" String="Datos administrativos en borrador" />
+            </Annotations>
+            <Annotations Target="SAP.DraftAdministrativeData/CreationDateTime">
+                <Annotation Term="Common.Label" String="Borrador creado el" />
+            </Annotations>
+            <Annotations Target="SAP.DraftAdministrativeData/CreatedByUser">
+                <Annotation Term="Common.Label" String="Borrador creado por" />
+            </Annotations>
+            <Annotations Target="SAP.DraftAdministrativeData/DraftIsCreatedByMe">
+                <Annotation Term="UI.Hidden" Bool="true" />
+                <Annotation Term="Common.Label" String="Borrador creado por mí" />
+            </Annotations>
+            <Annotations Target="SAP.DraftAdministrativeData/LastChangeDateTime">
+                <Annotation Term="Common.Label" String="Fecha del último cambio en borrador" />
+            </Annotations>
+            <Annotations Target="SAP.DraftAdministrativeData/LastChangedByUser">
+                <Annotation Term="Common.Label" String="Autor del último cambio en borrador" />
+            </Annotations>
+            <Annotations Target="SAP.DraftAdministrativeData/InProcessByUser">
+                <Annotation Term="Common.Label" String="Borrador en proceso por" />
+            </Annotations>
+            <Annotations Target="SAP.DraftAdministrativeData/DraftIsProcessedByMe">
+                <Annotation Term="UI.Hidden" Bool="true" />
+                <Annotation Term="Common.Label" String="Borrador en proceso por mí" />
+            </Annotations>
+            <Annotations Target="SAP.DraftAdministrativeData/DraftUUID">
+                <Annotation Term="UI.Hidden" Bool="true" />
+                <Annotation Term="Common.Label" String="Borrador (ID técnico)" />
+                <Annotation Term="Core.ComputedDefaultValue" Bool="true" />
+            </Annotations>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>
