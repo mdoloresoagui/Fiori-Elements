@@ -1,0 +1,24 @@
+<mvc:View controllerName="com.logaligroup.booksflexibleprogrammingmodel.ext.main.Main"
+        xmlns="sap.m"
+        xmlns:f="sap.f"
+        xmlns:mvc="sap.ui.core.mvc"
+        xmlns:macros="sap.fe.macros" >
+
+    <f:DynamicPage id="idDynamicPage" >
+        <f:title>
+            <f:DynamicPageTitle id="idDynamicPageTitle">
+                <f:heading>
+                    <Title id="idBooksTitle" text="Books" wrapping="true"/>
+                </f:heading>
+            </f:DynamicPageTitle>
+        </f:title>
+        <f:header>
+            <f:DynamicPageHeader id="idDynamicPageHeader">
+                <macros:FilterBar id="idFilterBar" metaPath="@com.sap.vocabularies.UI.v1.SelectionFields" />
+            </f:DynamicPageHeader>
+        </f:header>
+        <f:content>
+            <macros:Table id="idTable" filterBar="idFilterBar" metaPath="@com.sap.vocabularies.UI.v1.LineItem" />
+        </f:content>
+    </f:DynamicPage>
+</mvc:View> 

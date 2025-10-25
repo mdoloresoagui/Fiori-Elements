@@ -1,0 +1,132 @@
+{
+  "_version": "1.76.0",
+  "sap.app": {
+    "id": "com.logaligroup.booksflexibleprogrammingmodel",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:fpm",
+      "version": "1.19.3",
+      "toolsId": "3a044382-d304-49a7-90f2-fb5f22517c42"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/odata/v4/logali-group/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "odataVersion": "4.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": false,
+    "dependencies": {
+      "minUI5Version": "1.139.1",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.fe.core": {},
+        "sap.fe.templates": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "com.logaligroup.booksflexibleprogrammingmodel.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true
+        }
+      },
+      "@i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "uri": "i18n/i18n.properties"
+      }
+    },
+    "resources": {
+      "css": []
+    },
+    "routing": {
+      "config": {},
+      "routes": [
+        {
+          "name": "BookSetsMain",
+          "pattern": ":?query:",
+          "target": "BookSetsMain"
+        },
+        {
+          "name": "BookSetsObjectPage",
+          "pattern": "BookSets({BookSetsKey}):?query:",
+          "target": "BookSetsObjectPage"
+        }
+      ],
+      "targets": {
+        "BookSetsMain": {
+          "type": "Component",
+          "id": "BookSetsMain",
+          "name": "sap.fe.templates.ListReport",
+          "options": {
+            "settings": {
+              "navigation": {
+                "BookSets": {
+                  "detail": {
+                    "route": "BookSetsObjectPage"
+                  }
+                }
+              },
+              "contextPath": "/BookSets",
+              "viewName": "com.logaligroup.booksflexibleprogrammingmodel.ext.main.Main"
+            }
+          }
+        },
+        "BookSetsObjectPage": {
+          "type": "Component",
+          "id": "BookSetsObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "navigation": {},
+              "contextPath": "/BookSets"
+            }
+          }
+        }
+      }
+    }
+  },
+  "sap.fiori": {}
+}
