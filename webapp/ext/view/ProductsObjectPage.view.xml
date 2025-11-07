@@ -1,0 +1,102 @@
+<mvc:View controllerName="productsapp.ext.view.ProductsObjectPage"
+          xmlns:mvc="sap.ui.core.mvc" 
+          xmlns:uxap="sap.uxap"
+          xmlns:macros="sap.fe.macros"
+          xmlns="sap.m">
+    <uxap:ObjectPageLayout id="idObjectPageLayout">
+        <uxap:headerTitle>
+            <uxap:ObjectPageDynamicHeaderTitle id="idObjectPageDynamicHeaderTitle">
+                <uxap:expandedHeading>
+                    <Title id="idProductNameTitle" text="{productName}"/>
+                </uxap:expandedHeading>
+                <uxap:expandedContent>
+                    <Text id="idProductNameText" text="{productName}"/>
+                </uxap:expandedContent>
+                <uxap:snappedHeading>
+                    <Title id="idProductNameSnappedTitle" text="{productName}"/>
+                </uxap:snappedHeading>
+                <uxap:snappedContent>
+                    <Text id="idProductNameSnappedText" text="{productName}"/>
+                </uxap:snappedContent>
+            </uxap:ObjectPageDynamicHeaderTitle>
+        </uxap:headerTitle>
+        <uxap:headerContent>
+            <FlexBox id="idFlexBox">
+                <items>
+                    <VBox id="idAVBox">
+                        <Title id="idImageTitle"/>
+                        <HBox  id="idImageHBox" class="sapUiSmallMarginEnd">
+                            <macros:Form id="idHeaderFacetsAForm" metaPath="/Products/@com.sap.vocabularies.UI.v1.FieldGroup#Image"  />
+                        </HBox>
+                    </VBox>
+                    <VBox id="idBVBox">
+                        <Title id="idSupplierAndCategoryTitle"/>
+                        <HBox id="idSupplierandCategoryHBox" class="sapUiSmallMarginEnd">
+                            <macros:Form id="idHeaderFacetsBForm" metaPath="/Products/@com.sap.vocabularies.UI.v1.FieldGroup#SupplierAndCategory"/>
+                        </HBox>
+                    </VBox>
+                    <VBox id="idCVBox" >
+                        <Title id="idDescriptionTitle" text="{i18n>productDescription}"/>
+                        <HBox id="idProductDescriptionHBox" class="sapUiSmallMarginEnd">
+                            <macros:Form id="idHeaderFacetsCForm" metaPath="/Products/@com.sap.vocabularies.UI.v1.FieldGroup#ProductDescription"/>
+                        </HBox>
+                    </VBox>
+                    <VBox id="idDVBox">
+                        <Title id="idStatusTitle" text="{i18n>statu}"/>
+                        <HBox id="idStatuHBox" class="sapUiSmallMarginEnd">
+                            <macros:Form id="idHeaderFacetsDForm" metaPath="/Products/@com.sap.vocabularies.UI.v1.FieldGroup#Statu"/>
+                        </HBox>
+                    </VBox>
+                    <VBox id="idEVBox">
+                        <Title id="idPriceTitle" text="{i18n>price}"/>
+                        <HBox id="idPriceHBox" class="sapUiSmallMarginEnd">
+                            <macros:Form id="idHeaderFacetsEForm" metaPath="/Products/@com.sap.vocabularies.UI.v1.FieldGroup#Price"/>
+                        </HBox>
+                    </VBox>
+                    
+                </items>
+            </FlexBox>
+        </uxap:headerContent>
+        <uxap:ObjectPageSection id="idObjectPageSection" title="{i18n>supplierInformation}">
+            <uxap:subSections>
+                <uxap:ObjectPageSubSection id="idObjectPageSubSection" title="{i18n>information}">
+                    <uxap:blocks>
+                        <macros:Form id="idSupplierInformationForm" metaPath="/Products/supplier/@com.sap.vocabularies.UI.v1.FieldGroup#Supplier"/>
+                    </uxap:blocks>
+                </uxap:ObjectPageSubSection>
+                <uxap:ObjectPageSubSection  id="idContactObjectPageSubSection" title="{i18n>contact}">
+                    <uxap:blocks>
+                        <macros:Form id="idContactForm" metaPath="/Products/supplier/contact/@com.sap.vocabularies.UI.v1.FieldGroup#Contact"/>
+                    </uxap:blocks>
+                </uxap:ObjectPageSubSection>
+            </uxap:subSections>
+        </uxap:ObjectPageSection>
+        <uxap:ObjectPageSection id="idProductsObjectPageSection" title="{i18n>productInformation}"> 
+            <uxap:subSections> 
+                <uxap:ObjectPageSubSection id="idDetailsObjectPageSubSection"> 
+                    <uxap:blocks> 
+                        <macros:Form id="idDetailsForm" metaPath="/Products/detail/@com.sap.vocabularies.UI.v1.FieldGroup"/> 
+                    </uxap:blocks> 
+                </uxap:ObjectPageSubSection> 
+            </uxap:subSections> 
+        </uxap:ObjectPageSection>
+        <uxap:ObjectPageSection id="idreviewsObjectPageSection" title="{i18n>reviews}"> 
+            <uxap:subSections> 
+                <uxap:ObjectPageSubSection id="idreviewsSubSectionObjectPageSubSection"> 
+                    <uxap:blocks> 
+                        <macros:Table id="idreviewTable" metaPath="/Products/toReviews/@com.sap.vocabularies.UI.v1.LineItem"/> 
+                    </uxap:blocks> 
+                </uxap:ObjectPageSubSection> 
+            </uxap:subSections> 
+        </uxap:ObjectPageSection>
+        <uxap:ObjectPageSection id="idIventoryObjectPageSection" title="{i18n>inventoryInformation}"> 
+            <uxap:subSections> 
+                <uxap:ObjectPageSubSection id="idInventoryInforObjectPageSubSection"> 
+                    <uxap:blocks> 
+                        <macros:Table id="idInventoryTable" metaPath="/Products/toInventories/@com.sap.vocabularies.UI.v1.LineItem"/> 
+                    </uxap:blocks> 
+                </uxap:ObjectPageSubSection> 
+            </uxap:subSections> 
+        </uxap:ObjectPageSection>
+    </uxap:ObjectPageLayout>
+</mvc:View>
